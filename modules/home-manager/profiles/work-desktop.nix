@@ -32,6 +32,7 @@
       bruno
       discord
       element-desktop
+      gnome-solanum # pomodoro timer
       gparted
       karere # whatsapp client
       krita
@@ -39,7 +40,6 @@
       obsidian
       oneko
       onlyoffice-desktopeditors
-      pomodoro-gtk
       qrtool
       signal-desktop
       sl
