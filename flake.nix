@@ -91,6 +91,9 @@
 
     decky-store-proxy.url = "github:paulmiro/decky-store-proxy";
     decky-store-proxy.inputs.nixpkgs.follows = "nixpkgs";
+
+    ecampus-scraper.url = "github:paulmiro/ecampus-scraper";
+    ecampus-scraper.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

@@ -1,8 +1,12 @@
 {
   pkgs,
+
+  inputs,
   ...
 }:
 {
+  imports = [ inputs.ecampus-scraper.homeManagerModules.default ];
+
   config = {
     paul = {
       vscode.enable = true;
@@ -23,6 +27,8 @@
         zen = true;
       };
     };
+
+    programs.ecampus-scraper.enable = true;
 
     # Install these packages for my user
     home.packages = with pkgs; [
