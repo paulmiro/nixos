@@ -40,30 +40,6 @@ in
     programs.zsh = {
       shellAliases = {
         ng = "npm run ng --";
-
-        clone = "${pkgs.writeShellScript "clone" ''
-          set -euo pipefail
-          repoName=$1
-          repoPath=~/source/''${repoName}
-          if [ -e ''${repoPath} ]; then
-            echo "Path already taken"
-            exit 1
-          fi
-          git clone "ssh://forgejo@git.bettertec.internal/bettertec/''${repoName}" "''${repoPath}"
-        ''}";
-
-        cpr = "${pkgs.writeShellScript "copy-report-common" ''
-          cp ~/source/report-common/target/typescript-generator/report-common.d.ts ~/source/better-wms/src/app/common/report-common.d.ts
-          npx prettier --write ~/source/better-wms/src/app/common/report-common.d.ts
-        ''}";
-        cpw = "${pkgs.writeShellScript "copy-wms-backend" ''
-          cp ~/source/wms-backend/target/typescript-generator/wms-backend.d.ts ~/source/better-wms/src/app/common/wms-backend.d.ts
-          npx prettier --write ~/source/better-wms/src/app/common/wms-backend.d.ts
-        ''}";
-        cpt = "${pkgs.writeShellScript "copy-track-backend" ''
-          cp ~/source/track-backend/target/typescript-generator/track-backend.d.ts ~/source/better-track/src/app/common/track-backend.d.ts
-          npx prettier --write ~/source/better-track/src/app/common/track-backend.d.ts
-        ''}";
       };
     };
 
@@ -106,6 +82,30 @@ in
       lemminx
 
       steam-run-free
+
+      (writeShellScriptBin "clone" ''
+        set -euo pipefail
+        repoName=$1
+        repoPath=~/source/''${repoName}
+        if [ -e ''${repoPath} ]; then
+          echo "Path already taken"
+          exit 1
+        fi
+        git clone "ssh://forgejo@git.bettertec.internal/bettertec/''${repoName}" "''${repoPath}"
+      '')
+
+      (writeShellScriptBin "cpr" ''
+        cp ~/source/report-common/target/typescript-generator/report-common.d.ts ~/source/better-wms/src/app/common/report-common.d.ts
+        npx prettier --write ~/source/better-wms/src/app/common/report-common.d.ts
+      '')
+      (writeShellScriptBin "cpw" ''
+        cp ~/source/wms-backend/target/typescript-generator/wms-backend.d.ts ~/source/better-wms/src/app/common/wms-backend.d.ts
+        npx prettier --write ~/source/better-wms/src/app/common/wms-backend.d.ts
+      '')
+      (writeShellScriptBin "cpt" ''
+        cp ~/source/track-backend/target/typescript-generator/track-backend.d.ts ~/source/better-track/src/app/common/track-backend.d.ts
+        npx prettier --write ~/source/better-track/src/app/common/track-backend.d.ts
+      '')
     ];
   };
 }
