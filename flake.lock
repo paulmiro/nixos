@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795517276,
-        "narHash": "sha256-tNZgcwYUldXjIgdyRyFLECTnGDgC96EI3JKuYQGe9uA=",
+        "lastModified": 1796897294,
+        "narHash": "sha256-87cxZGof3lAtQsKFsk6QI/aFPqsMhY/aFDiDJiXCIAo=",
         "owner": "paulmiro",
         "repo": "betternix",
-        "rev": "5ad7d6688baaefb869d73b67aeeb70fb363f0d57",
+        "rev": "7249dad3eaee30f2bd95feccd2db68ff2cdbf369",
         "type": "github"
       },
       "original": {
