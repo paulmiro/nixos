@@ -128,8 +128,8 @@ in
 
           mail_from_address = "${private.emails.kanidm}"
           mail_reply_to_address = "${private.emails.kanidm}"
-          mail_relay = "smtps://mail-eu.smtp2go.com"
-          mail_username = "kanidm"
+          mail_relay = "smtps://smtp.tem.scaleway.com:2465"
+          mail_username = "c52ca0ec-bf9b-47eb-bd55-e7d037ff18de"
           mail_password = "$(cat $prompts/mail_password)"
           EOF
         '';
