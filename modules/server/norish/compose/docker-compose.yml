@@ -1,0 +1,49 @@
+name: norish
+
+services:
+  norish:
+    image: norishapp/norish:latest
+    container_name: norish-app
+    restart: always
+    ports:
+      - "${PORT}:3000"
+    user: "65532:65532"
+    volumes:
+      - ${DATA_DIR}/norish:/app/uploads
+    environment:
+      AUTH_URL: ${AUTH_URL}
+      DATABASE_URL: postgres://postgres:norish@db:5432/norish
+      OBSCURA_ENDPOINT: ws://obscura:9222
+      OBSCURA_CDP_TOKEN: ${OBSCURA_CDP_TOKEN}
+      VALKEY_URL: valkey://valkey:6379
+      UPLOADS_DIR: /app/uploads
+      MAX_IMAGE_FILE_SIZE: "134217728"
+    depends_on:
+      - db
+      - valkey
+
+  db:
+    image: postgres:17-alpine
+    container_name: norish-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: norish
+      POSTGRES_DB: norish
+    volumes:
+      - ${DATA_DIR}/postgres:/var/lib/postgresql/data
+
+  # Renders recipe pages for URL imports
+  obscura:
+    image: norishapp/obscura:0.2.7-norish.1
+    container_name: norish-obscura
+    restart: unless-stopped
+    environment:
+      OBSCURA_CDP_TOKEN: ${OBSCURA_CDP_TOKEN}
+
+  valkey:
+    image: valkey/valkey:9
+    container_name: norish-valkey
+    restart: unless-stopped
+    volumes:
+      - ${DATA_DIR}/valkey:/data

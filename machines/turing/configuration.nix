@@ -115,6 +115,11 @@
 
     ramdash.client.enable = true;
     ramdash.client.memoryType = "ddr5";
+
+    norish = {
+      enable = true;
+      enableNginx = true;
+    };
   };
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
