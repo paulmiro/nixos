@@ -228,11 +228,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796678047,
-        "narHash": "sha256-4v7UZrmStHwXY3HiaZIY5R5M7eBmvm8baa6sO+Iugyc=",
+        "lastModified": 1797261753,
+        "narHash": "sha256-ivKxGQALxZoMt0SBQi+TBQ3M3q4dxBhD5bEQjktwEk0=",
         "owner": "paulmiro",
         "repo": "ecampus-scraper",
-        "rev": "2bacba00c3405f948edc98b473733826c29c219a",
+        "rev": "5779cd50ee3a4e719cced7a968bb0e98860249b3",
         "type": "github"
       },
       "original": {
