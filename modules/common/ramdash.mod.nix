@@ -116,10 +116,10 @@ in
         };
       };
 
-      clan.core.state.gotify = {
+      clan.core.state.ramdash = {
         useZfsSnapshots = config.paul.zfs.enable;
         useRsyncCopy = !config.paul.zfs.enable;
-        folders = [ "/var/lib/ram-altman" ];
+        folders = [ "/var/lib/private/ram-altman" ];
         servicesToStop = [ "ram-altman.service" ];
       };
 

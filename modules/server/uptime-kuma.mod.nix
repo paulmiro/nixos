@@ -40,7 +40,7 @@ in
     clan.core.state.uptime-kuma = {
       useZfsSnapshots = config.paul.zfs.enable;
       useRsyncCopy = !config.paul.zfs.enable;
-      folders = [ "/var/lib/uptime-kuma" ];
+      folders = [ "/var/lib/private/uptime-kuma" ];
       servicesToStop = [ "uptime-kuma.service" ];
     };
 
