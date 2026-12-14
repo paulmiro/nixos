@@ -32,6 +32,7 @@
 
     # Install these packages for my user
     home.packages = with pkgs; [
+      anki
       audacity
       discord
       element-desktop
