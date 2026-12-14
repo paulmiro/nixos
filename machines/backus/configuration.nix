@@ -1,5 +1,4 @@
 {
-  private,
   ...
 }:
 {
@@ -28,6 +27,4 @@
     enable = true;
     interval = "weekly";
   };
-
-  clan.core.networking.buildHost = "paulmiro@morse.${private.domains.tailnet}";
 }
