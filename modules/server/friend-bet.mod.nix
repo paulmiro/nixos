@@ -32,7 +32,8 @@ in
     };
 
     clan.core.state.friend-bet = {
-      useRsyncCopy = true;
+      useZfsSnapshots = config.paul.zfs.enable;
+      useRsyncCopy = !config.paul.zfs.enable;
       folders = [ "/var/lib/friend-bet" ];
       servicesToStop = [ "friend-bet.service" ];
     };
