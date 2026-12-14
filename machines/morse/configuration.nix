@@ -35,8 +35,6 @@
       openFirewall = true;
     };
 
-    hypermind.enable = true;
-
     useful-api.enable = true;
 
     friend-bet = {
