@@ -26,6 +26,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+
     services.gotify = {
       enable = true;
       environment = {
@@ -49,13 +50,6 @@ in
       '';
     };
 
-    clan.core.state.gotify = {
-      useZfsSnapshots = config.paul.zfs.enable;
-      useRsyncCopy = !config.paul.zfs.enable;
-      folders = [ "/var/lib/private/gotify-server" ];
-      servicesToStop = [ "gotify-server.service" ];
-    };
-
     services.nginx.virtualHosts."${cfg.domain}" = lib.mkIf cfg.enableNginx {
       enableACME = true;
       forceSSL = true;
@@ -65,5 +59,19 @@ in
         proxyWebsockets = true;
       };
     };
+
+    clan.core.state.gotify = {
+      useZfsSnapshots = config.paul.zfs.enable;
+      useRsyncCopy = !config.paul.zfs.enable;
+      folders = [ "/var/lib/private/gotify-server" ];
+      servicesToStop = [ "gotify-server.service" ];
+    };
+
+    disko.devices.zpool.blitz.datasets."apps/gotify-server" = {
+      type = "zfs_fs";
+      mountpoint = "/var/lib/private/gotify-server";
+      options.mountpoint = "/var/lib/private/gotify-server";
+    };
+
   };
 }

@@ -58,10 +58,18 @@ in
       };
     };
 
+    systemd.tmpfiles.settings."10-var-lib-private"."/var/lib/private".d = {
+      mode = "0700";
+      user = "root";
+      group = "root";
+    };
+
     clan.core.vars.generators.zfs-zed = {
       prompts.gotify-apptoken.description = "Gotify App Token for ZFS ZED";
       prompts.gotify-apptoken.type = "hidden";
       prompts.gotify-apptoken.persist = true;
+
+      share = true;
     };
   };
 }

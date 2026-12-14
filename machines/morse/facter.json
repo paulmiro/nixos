@@ -2,6 +2,9 @@
   "version": 1,
   "system": "x86_64-linux",
   "virtualisation": "kvm",
+  "uefi": {
+    "supported": false
+  },
   "hardware": {
     "bios": {
       "apm_info": {
@@ -280,6 +283,7 @@
       {
         "architecture": "x86_64",
         "vendor_name": "AuthenticAMD",
+        "model_name": "AMD EPYC 9634 84-Core Processor",
         "family": 25,
         "model": 17,
         "stepping": 1,
@@ -315,6 +319,7 @@
           "lm",
           "rep_good",
           "nopl",
+          "xtopology",
           "cpuid",
           "extd_apicid",
           "tsc_known_freq",
@@ -346,9 +351,11 @@
           "osvw",
           "perfctr_core",
           "ssbd",
+          "perfmon_v2",
           "ibrs",
           "ibpb",
           "stibp",
+          "ibrs_enhanced",
           "vmmcall",
           "fsgsbase",
           "tsc_adjust",
@@ -392,25 +399,33 @@
           "avx512_vpopcntdq",
           "la57",
           "rdpid",
+          "overflow_recov",
+          "succor",
           "fsrm",
+          "flush_l1d",
           "arch_capabilities"
         ],
         "bugs": [
           "sysret_ss_attrs",
-          "null_seg",
           "spectre_v1",
           "spectre_v2",
           "spec_store_bypass",
           "srso",
-          "ibpb_no_ret"
+          "ibpb_no_ret",
+          "spectre_v2_user",
+          "tsa"
+        ],
+        "power_management": [
+          ""
         ],
         "bogo": 4493,
         "cache": 512,
+        "page_size": 4096,
         "physical_id": 0,
         "siblings": 1,
         "cores": 1,
-        "fpu": true,
-        "fpu_exception": true,
+        "fpu": false,
+        "fpu_exception": false,
         "cpuid_level": 16,
         "write_protect": false,
         "tlb_size": 1024,
@@ -424,6 +439,7 @@
       {
         "architecture": "x86_64",
         "vendor_name": "AuthenticAMD",
+        "model_name": "AMD EPYC 9634 84-Core Processor",
         "family": 25,
         "model": 17,
         "stepping": 1,
@@ -459,6 +475,7 @@
           "lm",
           "rep_good",
           "nopl",
+          "xtopology",
           "cpuid",
           "extd_apicid",
           "tsc_known_freq",
@@ -490,9 +507,11 @@
           "osvw",
           "perfctr_core",
           "ssbd",
+          "perfmon_v2",
           "ibrs",
           "ibpb",
           "stibp",
+          "ibrs_enhanced",
           "vmmcall",
           "fsgsbase",
           "tsc_adjust",
@@ -536,25 +555,33 @@
           "avx512_vpopcntdq",
           "la57",
           "rdpid",
+          "overflow_recov",
+          "succor",
           "fsrm",
+          "flush_l1d",
           "arch_capabilities"
         ],
         "bugs": [
           "sysret_ss_attrs",
-          "null_seg",
           "spectre_v1",
           "spectre_v2",
           "spec_store_bypass",
           "srso",
-          "ibpb_no_ret"
+          "ibpb_no_ret",
+          "spectre_v2_user",
+          "tsa"
+        ],
+        "power_management": [
+          ""
         ],
         "bogo": 4493,
         "cache": 512,
+        "page_size": 4096,
         "physical_id": 1,
         "siblings": 1,
         "cores": 1,
-        "fpu": true,
-        "fpu_exception": true,
+        "fpu": false,
+        "fpu_exception": false,
         "cpuid_level": 16,
         "write_protect": false,
         "tlb_size": 1024,
@@ -568,6 +595,7 @@
       {
         "architecture": "x86_64",
         "vendor_name": "AuthenticAMD",
+        "model_name": "AMD EPYC 9634 84-Core Processor",
         "family": 25,
         "model": 17,
         "stepping": 1,
@@ -603,6 +631,7 @@
           "lm",
           "rep_good",
           "nopl",
+          "xtopology",
           "cpuid",
           "extd_apicid",
           "tsc_known_freq",
@@ -634,9 +663,11 @@
           "osvw",
           "perfctr_core",
           "ssbd",
+          "perfmon_v2",
           "ibrs",
           "ibpb",
           "stibp",
+          "ibrs_enhanced",
           "vmmcall",
           "fsgsbase",
           "tsc_adjust",
@@ -680,25 +711,33 @@
           "avx512_vpopcntdq",
           "la57",
           "rdpid",
+          "overflow_recov",
+          "succor",
           "fsrm",
+          "flush_l1d",
           "arch_capabilities"
         ],
         "bugs": [
           "sysret_ss_attrs",
-          "null_seg",
           "spectre_v1",
           "spectre_v2",
           "spec_store_bypass",
           "srso",
-          "ibpb_no_ret"
+          "ibpb_no_ret",
+          "spectre_v2_user",
+          "tsa"
+        ],
+        "power_management": [
+          ""
         ],
         "bogo": 4493,
         "cache": 512,
+        "page_size": 4096,
         "physical_id": 2,
         "siblings": 1,
         "cores": 1,
-        "fpu": true,
-        "fpu_exception": true,
+        "fpu": false,
+        "fpu_exception": false,
         "cpuid_level": 16,
         "write_protect": false,
         "tlb_size": 1024,
@@ -712,6 +751,7 @@
       {
         "architecture": "x86_64",
         "vendor_name": "AuthenticAMD",
+        "model_name": "AMD EPYC 9634 84-Core Processor",
         "family": 25,
         "model": 17,
         "stepping": 1,
@@ -747,6 +787,7 @@
           "lm",
           "rep_good",
           "nopl",
+          "xtopology",
           "cpuid",
           "extd_apicid",
           "tsc_known_freq",
@@ -778,9 +819,11 @@
           "osvw",
           "perfctr_core",
           "ssbd",
+          "perfmon_v2",
           "ibrs",
           "ibpb",
           "stibp",
+          "ibrs_enhanced",
           "vmmcall",
           "fsgsbase",
           "tsc_adjust",
@@ -824,25 +867,33 @@
           "avx512_vpopcntdq",
           "la57",
           "rdpid",
+          "overflow_recov",
+          "succor",
           "fsrm",
+          "flush_l1d",
           "arch_capabilities"
         ],
         "bugs": [
           "sysret_ss_attrs",
-          "null_seg",
           "spectre_v1",
           "spectre_v2",
           "spec_store_bypass",
           "srso",
-          "ibpb_no_ret"
+          "ibpb_no_ret",
+          "spectre_v2_user",
+          "tsa"
+        ],
+        "power_management": [
+          ""
         ],
         "bogo": 4493,
         "cache": 512,
+        "page_size": 4096,
         "physical_id": 3,
         "siblings": 1,
         "cores": 1,
-        "fpu": true,
-        "fpu_exception": true,
+        "fpu": false,
+        "fpu_exception": false,
         "cpuid_level": 16,
         "write_protect": false,
         "tlb_size": 1024,
@@ -1007,7 +1058,7 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 6.12.33 uhci_hcd",
+          "name": "Linux 6.18.66 uhci_hcd",
           "value": 7531
         },
         "device": {
@@ -1017,11 +1068,11 @@
         },
         "revision": {
           "hex": "0000",
-          "name": "6.12",
+          "name": "6.18",
           "value": 0
         },
         "serial": "0000:00:01.2",
-        "model": "Linux 6.12.33 uhci_hcd UHCI Host Controller",
+        "model": "Linux 6.18.66 uhci_hcd UHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:01.2/usb1/1-0:1.0",
         "sysfs_bus_id": "1-0:1.0",
         "resources": [
@@ -1069,7 +1120,7 @@
         "driver_modules": [
           "usbcore"
         ],
-        "module_alias": "usb:v1D6Bp0001d0612dc09dsc00dp00ic09isc00ip00in00"
+        "module_alias": "usb:v1D6Bp0001d0618dc09dsc00dp00ic09isc00ip00in00"
       }
     ],
     "memory": [
@@ -1136,6 +1187,13 @@
           },
           {
             "type": "monitor",
+            "width": 1280,
+            "height": 800,
+            "vertical_frequency": 60,
+            "interlaced": false
+          },
+          {
+            "type": "monitor",
             "width": 1600,
             "height": 1200,
             "vertical_frequency": 60,
@@ -1172,8 +1230,8 @@
           {
             "type": "size",
             "unit": "mm",
-            "value_1": 260,
-            "value_2": 195
+            "value_1": 325,
+            "value_2": 203
           }
         ],
         "detail": {
@@ -1188,22 +1246,22 @@
             "max": 160
           },
           "horizontal_sync_timings": {
-            "disp": 1024,
-            "sync_start": 1280,
-            "sync_end": 1310,
-            "total": 1382
+            "disp": 1280,
+            "sync_start": 1600,
+            "sync_end": 1638,
+            "total": 1728
           },
           "vertical_sync_timings": {
-            "disp": 768,
-            "sync_start": 771,
-            "sync_end": 774,
-            "total": 794
+            "disp": 800,
+            "sync_start": 804,
+            "sync_end": 808,
+            "total": 828
           },
-          "clock": 82290,
-          "width": 1024,
-          "height": 768,
-          "width_millimetres": 260,
-          "height_millimetres": 195,
+          "clock": 107300,
+          "width": 1280,
+          "height": 800,
+          "width_millimetres": 325,
+          "height_millimetres": 203,
           "horizontal_flag": 45,
           "vertical_flag": 45,
           "vendor": "",
@@ -1223,16 +1281,16 @@
           },
           "bandwidth": 0,
           "horizontal_sync_timings": {
-            "disp": 1024,
-            "sync_start": 1280,
-            "sync_end": 1310,
-            "total": 1382
+            "disp": 1280,
+            "sync_start": 1600,
+            "sync_end": 1638,
+            "total": 1728
           },
           "vertical_sync_timings": {
-            "disp": 768,
-            "sync_start": 771,
-            "sync_end": 774,
-            "total": 794
+            "disp": 800,
+            "sync_start": 804,
+            "sync_end": 808,
+            "total": 828
           },
           "horizontal_flag": 45,
           "vertical_flag": 45
@@ -1402,6 +1460,28 @@
     ],
     "network_interface": [
       {
+        "index": 27,
+        "attached_to": 0,
+        "class_list": [
+          "network_interface"
+        ],
+        "base_class": {
+          "hex": "0107",
+          "name": "Network Interface",
+          "value": 263
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Loopback",
+          "value": 0
+        },
+        "model": "Loopback network interface",
+        "sysfs_id": "/class/net/lo",
+        "unix_device_names": [
+          "lo"
+        ]
+      },
+      {
         "index": 28,
         "attached_to": 20,
         "class_list": [
@@ -1440,28 +1520,6 @@
         ],
         "driver_modules": [
           "virtio_net"
-        ]
-      },
-      {
-        "index": 29,
-        "attached_to": 0,
-        "class_list": [
-          "network_interface"
-        ],
-        "base_class": {
-          "hex": "0107",
-          "name": "Network Interface",
-          "value": 263
-        },
-        "sub_class": {
-          "hex": "0000",
-          "name": "Loopback",
-          "value": 0
-        },
-        "model": "Loopback network interface",
-        "sysfs_id": "/class/net/lo",
-        "unix_device_names": [
-          "lo"
         ]
       }
     ],
@@ -2193,9 +2251,9 @@
           "value": 3
         },
         "processor_family": {
-          "hex": "0001",
+          "hex": "00fe",
           "name": "Other",
-          "value": 1
+          "value": 254
         },
         "processor_status": {
           "hex": "0001",
@@ -2226,9 +2284,9 @@
           "value": 3
         },
         "processor_family": {
-          "hex": "0001",
+          "hex": "00fe",
           "name": "Other",
-          "value": 1
+          "value": 254
         },
         "processor_status": {
           "hex": "0001",
@@ -2259,9 +2317,9 @@
           "value": 3
         },
         "processor_family": {
-          "hex": "0001",
+          "hex": "00fe",
           "name": "Other",
-          "value": 1
+          "value": 254
         },
         "processor_status": {
           "hex": "0001",
@@ -2292,9 +2350,9 @@
           "value": 3
         },
         "processor_family": {
-          "hex": "0001",
+          "hex": "00fe",
           "name": "Other",
-          "value": 1
+          "value": 254
         },
         "processor_status": {
           "hex": "0001",

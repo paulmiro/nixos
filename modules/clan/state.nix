@@ -27,7 +27,9 @@ let
   pathToDataset =
     path:
     let
-      matching = lib.filter (fs: lib.hasPrefix fs.mountPoint path) zfsFileSystems;
+      matching = lib.filter (
+        fs: fs.mountPoint == "/" || path == fs.mountPoint || lib.hasPrefix "${fs.mountPoint}/" path
+      ) zfsFileSystems;
       # Sort by length descending to get the most specific match first
       sorted = lib.sort (a: b: lib.stringLength a.mountPoint > lib.stringLength b.mountPoint) matching;
     in
@@ -268,7 +270,7 @@ in
                 done > /tmp/clan_restore_stopped_services_${name}
 
                 echo "Stopped services:"
-                cat /tmp/clan_restore_stopped_services_${name})
+                cat /tmp/clan_restore_stopped_services_${name}
               '';
             }
             # postRestoreScript

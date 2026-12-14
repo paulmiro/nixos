@@ -106,6 +106,28 @@ in
       };
     })
     (lib.mkIf cfg.server.enable {
+
+      systemd.services.ramdash = {
+        description = "RAM dashboard";
+        wantedBy = [ "multi-user.target" ];
+        after = [ "network.target" ];
+        environment = {
+          ROCKET_ADDRESS = "127.0.0.1";
+          ROCKET_PORT = "19115";
+          ROCKET_DATABASE_PATH = "/var/lib/ramdash/data.sqlite";
+          ROCKET_API_TOKENS = "[${lib.concatMapStringsSep ", " (k: ''"${k}"'') private.misc.ramdash-keys}]";
+          ROCKET_STALE_AFTER_SECS = "600";
+          ROCKET_LOG_LEVEL = "critical";
+          ROCKET_CLI_COLORS = "false";
+        };
+        serviceConfig = {
+          ExecStart = "${serverPackage}/bin/ram-dashboard";
+          DynamicUser = true;
+          StateDirectory = "ramdash";
+          Restart = "on-failure";
+        };
+      };
+
       services.nginx.virtualHosts.${private.domains.ramdash} = {
         forceSSL = true;
         enableACME = true;
@@ -119,30 +141,16 @@ in
       clan.core.state.ramdash = {
         useZfsSnapshots = config.paul.zfs.enable;
         useRsyncCopy = !config.paul.zfs.enable;
-        folders = [ "/var/lib/private/ram-altman" ];
-        servicesToStop = [ "ram-altman.service" ];
+        folders = [ "/var/lib/private/ramdash" ];
+        servicesToStop = [ "ramdash.service" ];
       };
 
-      systemd.services.ram-altman = {
-        description = "RAM dashboard";
-        wantedBy = [ "multi-user.target" ];
-        after = [ "network.target" ];
-        environment = {
-          ROCKET_ADDRESS = "127.0.0.1";
-          ROCKET_PORT = "19115";
-          ROCKET_DATABASE_PATH = "/var/lib/ram-altman/data.sqlite";
-          ROCKET_API_TOKENS = "[${lib.concatMapStringsSep ", " (k: ''"${k}"'') private.misc.ramdash-keys}]";
-          ROCKET_STALE_AFTER_SECS = "600";
-          ROCKET_LOG_LEVEL = "critical";
-          ROCKET_CLI_COLORS = "false";
-        };
-        serviceConfig = {
-          ExecStart = "${serverPackage}/bin/ram-dashboard";
-          DynamicUser = true;
-          StateDirectory = "ram-altman";
-          Restart = "on-failure";
-        };
+      disko.devices.zpool.blitz.datasets."apps/ramdash" = {
+        type = "zfs_fs";
+        mountpoint = "/var/lib/private/ramdash";
+        options.mountpoint = "/var/lib/private/ramdash";
       };
+
     })
   ];
 }

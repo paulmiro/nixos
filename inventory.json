@@ -20,7 +20,8 @@
     "morse": {
       "tags": [
         "server"
-      ]
+      ],
+      "installedAt": 1797288375
     },
     "newton": {
       "tags": [

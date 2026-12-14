@@ -31,13 +31,6 @@ in
       adminName = "Paul";
     };
 
-    clan.core.state.friend-bet = {
-      useZfsSnapshots = config.paul.zfs.enable;
-      useRsyncCopy = !config.paul.zfs.enable;
-      folders = [ "/var/lib/private/friend-bet" ];
-      servicesToStop = [ "friend-bet.service" ];
-    };
-
     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ port ];
 
     services.nginx.virtualHosts."${domain}" = lib.mkIf cfg.enableNginx {
@@ -51,5 +44,19 @@ in
         proxyWebsockets = true;
       };
     };
+
+    clan.core.state.friend-bet = {
+      useZfsSnapshots = config.paul.zfs.enable;
+      useRsyncCopy = !config.paul.zfs.enable;
+      folders = [ "/var/lib/private/friend-bet" ];
+      servicesToStop = [ "friend-bet.service" ];
+    };
+
+    disko.devices.zpool.blitz.datasets."apps/friend-bet" = {
+      type = "zfs_fs";
+      mountpoint = "/var/lib/private/friend-bet";
+      options.mountpoint = "/var/lib/private/friend-bet";
+    };
+
   };
 }

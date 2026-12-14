@@ -28,6 +28,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+
     services.uptime-kuma = {
       enable = true;
       appriseSupport = true;
@@ -35,13 +36,6 @@ in
         PORT = toString cfg.port;
         HOST = "0.0.0.0";
       };
-    };
-
-    clan.core.state.uptime-kuma = {
-      useZfsSnapshots = config.paul.zfs.enable;
-      useRsyncCopy = !config.paul.zfs.enable;
-      folders = [ "/var/lib/private/uptime-kuma" ];
-      servicesToStop = [ "uptime-kuma.service" ];
     };
 
     services.nginx.virtualHosts."${cfg.domain}" = lib.mkIf cfg.enableNginx {
@@ -54,5 +48,19 @@ in
         proxyWebsockets = true;
       };
     };
+
+    clan.core.state.uptime-kuma = {
+      useZfsSnapshots = config.paul.zfs.enable;
+      useRsyncCopy = !config.paul.zfs.enable;
+      folders = [ "/var/lib/private/uptime-kuma" ];
+      servicesToStop = [ "uptime-kuma.service" ];
+    };
+
+    disko.devices.zpool.blitz.datasets."apps/uptime-kuma" = {
+      type = "zfs_fs";
+      mountpoint = "/var/lib/private/uptime-kuma";
+      options.mountpoint = "/var/lib/private/uptime-kuma";
+    };
+
   };
 }
