@@ -116,6 +116,13 @@ in
         };
       };
 
+      clan.core.state.gotify = {
+        useZfsSnapshots = config.paul.zfs.enable;
+        useRsyncCopy = !config.paul.zfs.enable;
+        folders = [ "/var/lib/ram-altman" ];
+        servicesToStop = [ "ram-altman.service" ];
+      };
+
       systemd.services.ram-altman = {
         description = "RAM dashboard";
         wantedBy = [ "multi-user.target" ];
