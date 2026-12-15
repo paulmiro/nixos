@@ -52,28 +52,16 @@ let
       )
     ) (allBackupDatasetsFor folders);
 
-  # Transform a backup path to use the snapshot directory
-  pathToZfsSnapshotPath =
-    name: path:
-    let
-      dataset = pathToDataset path;
-    in
-    if dataset != null then
-      # Replace the mount point with the .borg-snapshots path
-      let
-        relativePath = lib.removePrefix dataset.mountPoint path;
-        # Ensure we have a leading slash for non-empty relative paths
-        relativePathWithSlash =
-          if relativePath == "" then
-            ""
-          else if lib.hasPrefix "/" relativePath then
-            relativePath
-          else
-            "/${relativePath}";
-      in
-      "${dataset.mountPoint}/.borg-snapshots/${name}${relativePathWithSlash}"
-    else
-      path;
+  snapshotRoot = name: "/run/borg-snapshots/${name}";
+
+  snapshotMountPoint =
+    name: fs:
+    if fs.mountPoint == "/" then snapshotRoot name else "${snapshotRoot name}${fs.mountPoint}";
+
+  # this is where the magic happens
+  # borg has a "slashdot hack" feature that strips everything to the left of a "/./" in the path
+  # this way we can create a backup at /run/borg-snapshots/foo/./var/lib/foo and have it restore to /var/lib/foo
+  pathToZfsSnapshotPath = name: path: "${snapshotRoot name}/.${path}";
 
   pathToRsyncCopyDirPath = path: "${path}/.borg-copy";
 in
@@ -125,7 +113,10 @@ in
                       pkgs.util-linux
                     ]
                     ++ (lib.optional config.useRsyncCopy pkgs.rsync)
-                    ++ (lib.optional config.useZfsSnapshots zfsPackage)
+                    ++ (lib.optionals config.useZfsSnapshots [
+                      zfsPackage
+                      pkgs.findutils
+                    ])
                   )
                 }:$PATH"
               '';
@@ -165,15 +156,28 @@ in
               preBackupScript = lib.mkIf config.useZfsSnapshots (
                 lib.mkOrder 1300 ''
                   echo "Cleaning up previous ZFS snapshot mounts for ${name}..."
-                  ${lib.concatMapStringsSep "\n" (fs: ''
-                    if mountpoint -q "${fs.mountPoint}/.borg-snapshots/${name}"; then
-                      echo "Unmounting ${fs.mountPoint}/.borg-snapshots/${name}"
-                      umount "${fs.mountPoint}/.borg-snapshots/${name}"
-                    fi
-
-                    # Technically not necessary, but it's a bit cleaner
-                    rm -rf "${fs.mountPoint}/.borg-snapshots/${name}"
-                  '') allBackupDatasets}
+                  mapfile -t stale_mounts < <(
+                    findmnt -rn -o SOURCE,TARGET | while read -r source target; do
+                      if [[ "$source" == *"@borg-${name}" ]]; then
+                        echo "$target"
+                      fi
+                    # sort by children first, for correct unmount order
+                    done | sort -r
+                  )
+                  for target in "''${stale_mounts[@]}"; do
+                    echo "Unmounting $target"
+                    umount "$target" || {
+                      echo "Error: Failed to unmount $target"
+                      exit 1
+                    }
+                  done
+                  # delete the tree of empty directories
+                  if [ -d "${snapshotRoot name}" ]; then
+                    find "${snapshotRoot name}" -xdev -depth -type d -exec rmdir {} + || {
+                      echo "Error: ${snapshotRoot name} still contains something other than empty directories"
+                      exit 1
+                    }
+                  fi
 
                   echo "Cleaning up previous ZFS snapshots for ${name}"
                   # Destroy recursive snapshots (only need to destroy root datasets)
@@ -200,25 +204,37 @@ in
 
                   # Manually mount the snapshots to avoid issues with automount (borgbackup/borg/issues/6652)
                   echo "Mounting ZFS snapshots for ${name}..."
-                  ${lib.concatMapStringsSep "\n" (fs: ''
-                    if zfs list -H -o name "${fs.device}@borg-${name}" >/dev/null 2>&1; then
-                      mkdir -p "${fs.mountPoint}/.borg-snapshots/${name}"
-                      mount -t zfs "${fs.device}@borg-${name}" "${fs.mountPoint}/.borg-snapshots/${name}" || {
-                        echo "Failed to mount ZFS snapshot ${fs.device}@borg-${name} to ${fs.mountPoint}/.borg-snapshots/${name}"
-                        exit 1
-                      }
-                      echo "Mounted ZFS snapshot: ${fs.device}@borg-${name} to ${fs.mountPoint}/.borg-snapshots/${name}"
-                    else
-                      echo "Error: ZFS snapshot ${fs.device}@borg-${name} does not exist"
-                      exit 1
-                    fi
-                  '') allBackupDatasets}
+                  # Make sure nobody else can read the snapshots
+                  install -d -m 0700 -o root -g root /run/borg-snapshots
+                  # Parents first, to avoid shadowing nested datasets
+                  ${lib.concatMapStringsSep "\n"
+                    (
+                      fs:
+                      let
+                        target = snapshotMountPoint name fs;
+                      in
+                      ''
+                        if zfs list -H -o name "${fs.device}@borg-${name}" >/dev/null 2>&1; then
+                          mkdir -p "${target}"
+                          mount -t zfs "${fs.device}@borg-${name}" "${target}" || {
+                            echo "Failed to mount ZFS snapshot ${fs.device}@borg-${name} to ${target}"
+                            exit 1
+                          }
+                          echo "Mounted ZFS snapshot: ${fs.device}@borg-${name} to ${target}"
+                        else
+                          echo "Error: ZFS snapshot ${fs.device}@borg-${name} does not exist"
+                          exit 1
+                        fi
+                      ''
+                    )
+                    (lib.sort (a: b: lib.stringLength a.mountPoint < lib.stringLength b.mountPoint) allBackupDatasets)
+                  }
 
                   # Ensure folders are accessible
                   echo "Ensuring folders are accessible..."
                   ${lib.concatMapStringsSep "\n" (fs: ''
-                    ls -A "${fs.mountPoint}/.borg-snapshots/${name}/" > /dev/null || {
-                      echo "Error: Could not access snapshot directory ${fs.mountPoint}/.borg-snapshots/${name}/"
+                    ls -A "${snapshotMountPoint name fs}/" > /dev/null || {
+                      echo "Error: Could not access snapshot directory ${snapshotMountPoint name fs}/"
                       exit 1
                     }
                   '') allBackupDatasets}
