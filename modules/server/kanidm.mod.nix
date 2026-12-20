@@ -179,12 +179,13 @@ in
         serviceConfig = {
           BindReadOnlyPaths = [
             "/bin"
+            "/usr/bin"
           ];
         };
       };
       system.activationScripts.link-shells-to-bin = ''
-        ln -sf ${pkgs.bash}/bin/bash /bin/bash
-        ln -sf ${pkgs.zsh}/bin/zsh /bin/zsh
+        ln -sf ${pkgs.bash}/bin/bash /usr/bin/bash
+        ln -sf ${pkgs.zsh}/bin/zsh /usr/bin/zsh
       ''; # we could add more here, but for now that would only hurt closure size
     })
 
