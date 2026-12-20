@@ -5,7 +5,7 @@ version = "5.3.1"
 [immich]
 repo = "immich-app/immich"
 type = "github"
-version = "3.4.3"
+version = "4.0.0"
 [jellyfin]
 repo = "jellyfin/jellyfin"
 type = "github"
