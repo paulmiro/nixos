@@ -20,6 +20,7 @@ friend-bet = "friend-bet.example.com"
 couchdb = "couchdb.example.com"
 ramdash = "ram.example.com"
 norish = "norish.example.com"
+forgejo = "forgejo.example.com"
 
 [emails]
 proton = "proton@example.com"

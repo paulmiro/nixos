@@ -40,6 +40,11 @@
     disko-zfs.inputs.flake-parts.follows = "flake-parts";
     disko-zfs.inputs.disko.follows = "clan-core/disko";
 
+    # Declarative NixOS MicroVMs
+    # https://github.com/microvm-nix/microvm.nix
+    microvm.url = "github:microvm-nix/microvm.nix";
+    microvm.inputs.nixpkgs.follows = "nixpkgs";
+
     # NixOS on the Windows Subsystem for Linux
     # https://github.com/nix-community/NixOS-WSL
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";

@@ -118,6 +118,8 @@
       enable = true;
       enableNginx = true;
     };
+
+    forgejo.enableRunner = true;
   };
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];

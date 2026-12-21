@@ -44,6 +44,11 @@
 
     garage.enableWebProxy = true;
 
+    forgejo = {
+      enable = true;
+      enableNginx = true;
+    };
+
     ramdash.server.enable = true;
 
     ramdash.client.enable = true;
