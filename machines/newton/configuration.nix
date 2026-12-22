@@ -14,7 +14,6 @@
     laptop.enable = true;
     gnome.enable = true;
     grub.enable = true;
-    syncthing.enable = true;
     docker.enable = true;
     gaming.enable = true;
     kanidm.enableClient = true;
