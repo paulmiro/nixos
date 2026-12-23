@@ -2,6 +2,11 @@
   lib,
   ...
 }:
+let
+  # display outputs
+  desk = "DP-1";
+  tv = "HDMI-A-1";
+in
 {
   paul = {
     common-desktop.enable = true;
@@ -23,8 +28,25 @@
 
   hm.paul.gnome-settings.wallpaper = "zell-frieren.jpg";
 
-  specialisation.desktop.configuration = {
-    paul.jovian.enable = lib.mkForce false;
+  boot.loader.timeout = 60;
+
+  # "d" = disabled
+  hardware.display.outputs.${desk}.mode = lib.mkDefault "d";
+
+  specialisation = {
+    jovian-desk.configuration = {
+      boot.loader.grub.configurationName = "Jovian (desk)";
+      hardware.display.outputs = {
+        ${desk}.mode = null;
+        ${tv}.mode = "d";
+      };
+    };
+
+    desktop.configuration = {
+      boot.loader.grub.configurationName = "GNOME";
+      hardware.display.outputs.${desk}.mode = null;
+      paul.jovian.enable = lib.mkForce false;
+    };
   };
 
   clan.core.deployment.requireExplicitUpdate = true;
