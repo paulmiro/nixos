@@ -22,6 +22,7 @@
     };
 
     kanidm = {
+      enableClient = true;
       enableServer = true;
       enableMailSender = true;
     };
