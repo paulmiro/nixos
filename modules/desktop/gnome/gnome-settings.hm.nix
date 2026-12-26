@@ -49,6 +49,7 @@ in
 
     paul.gnome-settings.disabledExtensions = with pkgs.gnomeExtensions; [
       activate_gnome
+      compiz-windows-effect
     ];
 
     home.packages = cfg.enabledExtensions ++ cfg.disabledExtensions;
