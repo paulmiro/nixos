@@ -47,6 +47,7 @@
       enableWebProxy = true;
       webProxyDomains = [
         "*.${private.domains.personal}"
+        private.domains.shitpost-1
       ];
     };
 

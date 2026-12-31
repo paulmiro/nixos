@@ -21,6 +21,7 @@ couchdb = "couchdb.example.com"
 ramdash = "ram.example.com"
 norish = "norish.example.com"
 forgejo = "forgejo.example.com"
+shitpost-1 = "shitpost-one.example.com"
 
 [emails]
 proton = "proton@example.com"
