@@ -1,33 +1,42 @@
 {
   config,
   lib,
-  pkgs,
 
   private,
   ...
 }:
 let
   cfg = config.paul.garage;
-  domain = private.domains.garage-web;
   ports = import ./ports.nix;
+
+  baseDomains = lib.unique (map (lib.removePrefix "*.") cfg.webProxyDomains);
+  wildcardsFor = domain: lib.optional (lib.elem "*.${domain}" cfg.webProxyDomains) "*.${domain}";
 in
 {
   options.paul.garage = {
     enableWebProxy = lib.mkEnableOption "Garage Web Proxy";
+    webProxyDomains = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      example = [
+        "example.com"
+        "*.example.de"
+      ];
+    };
   };
 
   config = lib.mkIf cfg.enableWebProxy {
 
-    security.acme.certs.${domain} = {
+    security.acme.certs = lib.genAttrs baseDomains (domain: {
       domain = domain;
-      extraDomainNames = [ "*.${domain}" ];
+      extraDomainNames = wildcardsFor domain;
       group = "nginx";
       dnsProvider = "cloudflare";
       environmentFile = config.clan.core.vars.generators.cloudflare-dyndns.files.env.path;
-    };
+    });
 
-    services.nginx.virtualHosts.${domain} = {
-      serverAliases = [ "*.${domain}" ];
+    services.nginx.virtualHosts = lib.genAttrs baseDomains (domain: {
+      serverAliases = wildcardsFor domain;
       enableACME = false;
       useACMEHost = domain;
       forceSSL = true;
@@ -36,7 +45,7 @@ in
         proxyPass = "http://turing.${private.domains.tailnet}:${toString ports.web}";
         enableGeoIP = true;
       };
-    };
+    });
 
     assertions = [
       {

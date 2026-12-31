@@ -1,4 +1,5 @@
 {
+  private,
   ...
 }:
 {
@@ -42,7 +43,12 @@
       enableNginx = true;
     };
 
-    garage.enableWebProxy = true;
+    garage = {
+      enableWebProxy = true;
+      webProxyDomains = [
+        "*.${private.domains.personal}"
+      ];
+    };
 
     forgejo = {
       enable = true;
