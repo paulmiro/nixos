@@ -42,6 +42,9 @@ let
     "LU"
     "NL"
     "US"
+    "FI"
+    "SE"
+    "NO"
   ];
 in
 {
