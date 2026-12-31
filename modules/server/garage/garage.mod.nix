@@ -9,10 +9,7 @@
 let
   cfg = config.paul.garage;
   package = pkgs.garage_2;
-  domains = {
-    s3 = private.domains.garage-s3;
-    web = private.domains.garage-web;
-  };
+  s3domain = private.domains.garage-s3;
   ports = import ./ports.nix;
 in
 {
@@ -38,14 +35,13 @@ in
 
         s3_api = {
           api_bind_addr = "[::1]:${toString ports.s3}";
-          root_domain = domains.s3;
+          root_domain = s3domain;
           s3_region = "de";
         };
 
         s3_web = {
           # must be accessible through tailscale
           bind_addr = "0.0.0.0:${toString ports.web}";
-          root_domain = domains.web;
         };
 
         admin = {
@@ -116,18 +112,18 @@ in
       '')
     ];
 
-    security.acme.certs.${domains.s3} = {
-      domain = domains.s3;
-      extraDomainNames = [ "*.${domains.s3}" ];
+    security.acme.certs.${s3domain} = {
+      domain = s3domain;
+      extraDomainNames = [ "*.${s3domain}" ];
       group = "nginx";
       dnsProvider = "cloudflare";
       environmentFile = config.clan.core.vars.generators.cloudflare-dyndns.files.env.path;
     };
 
-    services.nginx.virtualHosts.${domains.s3} = {
-      serverAliases = [ "*.${domains.s3}" ];
+    services.nginx.virtualHosts.${s3domain} = {
+      serverAliases = [ "*.${s3domain}" ];
       enableACME = false;
-      useACMEHost = domains.s3;
+      useACMEHost = s3domain;
       forceSSL = true;
       enableDyndns = true;
       locations."/" = {
