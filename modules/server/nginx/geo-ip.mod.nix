@@ -151,6 +151,8 @@ in
       # build nginx with geoip2 module
       services.nginx = {
         additionalModules = with pkgs.nginxModules; [ geoip2 ];
+        # the default of 64 is too small for keys made from the full country list
+        mapHashBucketSize = 128;
         appendHttpConfig = ''
           geoip2 ${config.services.geoipupdate.settings.DatabaseDirectory}/GeoLite2-Country.mmdb {
             auto_reload 60m;
