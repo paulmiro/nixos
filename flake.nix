@@ -99,6 +99,8 @@
 
     ecampus-scraper.url = "github:paulmiro/ecampus-scraper";
     ecampus-scraper.inputs.nixpkgs.follows = "nixpkgs";
+
+    gradient.url = "github:wavelens/gradient/latest";
   };
 
   outputs =

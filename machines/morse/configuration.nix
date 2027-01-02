@@ -56,6 +56,8 @@
       enableNginx = true;
     };
 
+    gradient.enableProxy = true;
+
     ramdash.server.enable = true;
 
     ramdash.client.enable = true;

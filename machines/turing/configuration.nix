@@ -121,6 +121,8 @@
     };
 
     forgejo.enableRunner = true;
+
+    gradient.enable = true;
   };
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
