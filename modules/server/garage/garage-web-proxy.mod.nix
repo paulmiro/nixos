@@ -35,6 +35,13 @@ in
       environmentFile = config.clan.core.vars.generators.cloudflare-dyndns.files.env.path;
     });
 
+    services.nginx.resolver.addresses = [ "127.0.0.53" ];
+
+    services.nginx.upstreams.garage-web = {
+      servers."turing.${private.domains.tailnet}:${toString ports.web}".resolve = true;
+      extraConfig = "zone garage-web 64k;";
+    };
+
     services.nginx.virtualHosts = lib.genAttrs baseDomains (domain: {
       serverAliases = wildcardsFor domain;
       enableACME = false;
@@ -42,7 +49,7 @@ in
       forceSSL = true;
       enableDyndns = true;
       locations."/" = {
-        proxyPass = "http://turing.${private.domains.tailnet}:${toString ports.web}";
+        proxyPass = "http://garage-web";
         enableGeoIP = true;
       };
     });
