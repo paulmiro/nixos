@@ -48,6 +48,7 @@ in
         map $scheme $hsts_header {
           https "max-age=31536000; includeSubdomains; -preload";
         }
+        add_header_inherit merge;
         add_header Strict-Transport-Security $hsts_header;
 
         access_log syslog:server=unix:/dev/log;
