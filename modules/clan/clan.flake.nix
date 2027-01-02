@@ -22,7 +22,7 @@ in
 
     specialArgs = {
       inherit inputs;
-      inherit (self) private versions;
+      inherit (self) versions;
     };
 
     inventory.instances = {

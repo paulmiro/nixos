@@ -21,6 +21,7 @@ couchdb = "couchdb.example.com"
 ramdash = "ram.example.com"
 norish = "norish.example.com"
 forgejo = "forgejo.example.com"
+gradient = "gradient.example.com"
 shitpost-1 = "shitpost-one.example.com"
 
 [emails]
@@ -28,8 +29,14 @@ proton = "proton@example.com"
 gmail = "gmail@example.com"
 work = "work@example.com"
 kanidm = "account@example.com"
+personal = "personal@example.com"
+
+[tailscale_ips]
+turing = "100.64.0.1"
+morse = "100.64.0.2"
 
 [misc]
 kanidm_display_name = "Example Kanidm Display Name"
 qui_theme_age_key = "INVALID-AGE-KEY"
+friend_bet_name = "Example Friend Bet Name"
 ramdash-keys = ["key1", "key2"]
